@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יעלי | מרחב של שקט, צלילים וריפוי</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Heebo:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pure-white: #FFFFFF;
+            --cream: #FAF7F2;
+            --warm-cream: #F5EFE6;
+            --sand: #E8DCC8;
+            --sage: #A4AC86;
+            --deep-sage: #7D8570;
+            --olive: #8B9556;
+            --terracotta: #C17F66;
+            --soft-terracotta: #D4A088;
+            --gold: #C9A86A;
+            --deep-gold: #A68958;
+            --charcoal: #3A3A3A;
+            --soft-black: #1F1F1F;
+            --mist: #C8CFC0;
+            --deep-teal: #5B7B7A;
+            --soft-teal: #7A9E9F;
+            --lavender-mist: #D5CDE6;
+            --deep-plum: #6B5B7B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Heebo', -apple-system, sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.9;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(165deg,
+                #1a1e1d 0%,
+                #2a3230 35%,
+                #3a4845 65%,
+                #4a5855 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 40%, rgba(122, 158, 159, 0.18) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(201, 168, 106, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+            animation: etherealGlow 10s ease-in-out infinite;
+        }
+
+        @keyframes etherealGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="0.8" fill="rgba(200,207,192,0.3)"/></svg>');
+            background-size: 120px 120px;
+            opacity: 0.12;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1400px;
+            padding: 60px;
+            animation: heroReveal 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes heroReveal {
+            0% { opacity: 0; transform: translateY(60px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-ornament {
+            width: 1px;
+            height: 70px;
+            background: linear-gradient(to bottom, transparent, var(--soft-teal), transparent);
+            margin: 0 auto 40px;
+            position: relative;
+            animation: ornamentGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes ornamentGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; box-shadow: 0 0 25px rgba(122, 158, 159, 0.5); }
+        }
+
+        .hero-ornament::before,
+        .hero-ornament::after {
+            content: '';
+            position: absolute;
+            width: 5px; height: 5px;
+            background: var(--soft-teal);
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-ornament::before { top: -3px; }
+        .hero-ornament::after { bottom: -3px; }
+
+        .hero-subtitle {
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--soft-teal);
+            margin-bottom: 35px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4.5rem, 11vw, 9rem);
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 0.95;
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.3rem, 2.8vw, 2rem);
+            color: rgba(245, 239, 230, 0.95);
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-description {
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+            color: rgba(245, 239, 230, 0.7);
+            font-weight: 300;
+            line-height: 1.95;
+            max-width: 850px;
+            margin: 0 auto;
+            letter-spacing: 0.3px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--soft-teal);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: scrollFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes scrollFloat {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 15px); }
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--soft-teal), transparent);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 160px 40px;
+            position: relative;
+        }
+
+        .section-light { background: var(--cream); }
+
+        .section-warm {
+            background: linear-gradient(to bottom, var(--warm-cream), var(--cream));
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, var(--soft-black) 0%, #2a3230 100%);
+            color: var(--cream);
+        }
+
+        .section-mist {
+            background: linear-gradient(135deg, #f0ede8 0%, #e8e3db 50%, #f5f0ea 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 80px auto;
+            opacity: 0.6;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--soft-teal), transparent);
+        }
+
+        .divider-dot {
+            width: 4px; height: 4px;
+            background: var(--soft-teal);
+            border-radius: 50%;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            color: var(--deep-sage);
+            font-weight: 300;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        /* ===== TEXT BLOCK ===== */
+        .text-block {
+            max-width: 950px;
+            margin: 0 auto;
+            font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+            line-height: 2.1;
+            color: var(--charcoal);
+        }
+
+        .text-block p { margin-bottom: 35px; }
+
+        .text-block em {
+            font-style: italic;
+            color: var(--deep-teal);
+            font-weight: 400;
+        }
+
+        .text-block strong {
+            font-weight: 500;
+            color: var(--deep-sage);
+        }
+
+        /* ===== SOUND WAVE VISUAL ===== */
+        .sound-wave-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            margin: 60px auto;
+            height: 60px;
+        }
+
+        .sound-bar {
+            width: 3px;
+            background: linear-gradient(to top, var(--soft-teal), var(--gold));
+            border-radius: 3px;
+            animation: soundWave 2s ease-in-out infinite;
+        }
+
+        .sound-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+        .sound-bar:nth-child(2) { height: 35px; animation-delay: 0.15s; }
+        .sound-bar:nth-child(3) { height: 50px; animation-delay: 0.3s; }
+        .sound-bar:nth-child(4) { height: 30px; animation-delay: 0.45s; }
+        .sound-bar:nth-child(5) { height: 55px; animation-delay: 0.6s; }
+        .sound-bar:nth-child(6) { height: 25px; animation-delay: 0.75s; }
+        .sound-bar:nth-child(7) { height: 45px; animation-delay: 0.9s; }
+        .sound-bar:nth-child(8) { height: 35px; animation-delay: 1.05s; }
+        .sound-bar:nth-child(9) { height: 50px; animation-delay: 1.2s; }
+        .sound-bar:nth-child(10) { height: 20px; animation-delay: 1.35s; }
+        .sound-bar:nth-child(11) { height: 40px; animation-delay: 1.5s; }
+
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(1); opacity: 0.6; }
+            50% { transform: scaleY(1.5); opacity: 1; }
+        }
+
+        /* ===== LUXURY CARDS ===== */
+        .luxury-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2px;
+            margin: 100px 0;
+            background: rgba(122, 158, 159, 0.12);
+        }
+
+        .luxury-card {
+            background: var(--pure-white);
+            padding: 70px 55px;
+            position: relative;
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(122, 158, 159, 0.04) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.7s ease;
+        }
+
+        .luxury-card:hover::before { opacity: 1; }
+
+        .luxury-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .card-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--soft-teal);
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+
+        .luxury-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            font-weight: 400;
+            color: var(--deep-teal);
+            margin-bottom: 18px;
+            line-height: 1.3;
+        }
+
+        .card-detail {
+            font-size: 0.95rem;
+            color: var(--terracotta);
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .luxury-card p.card-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--charcoal);
+            font-weight: 300;
+        }
+
+        /* ===== FEATURE LIST ===== */
+        .feature-list {
+            max-width: 900px;
+            margin: 80px auto 0;
+            display: grid;
+            gap: 35px;
+        }
+
+        .feature-item {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 30px;
+            align-items: start;
+            padding: 40px;
+            background: var(--pure-white);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid transparent;
+        }
+
+        .feature-item:hover {
+            transform: translateX(-8px);
+            border-color: rgba(122, 158, 159, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06);
+        }
+
+        .feature-icon {
+            width: 40px; height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(122, 158, 159, 0.12), rgba(201, 168, 106, 0.08));
+            border-radius: 50%;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--deep-teal);
+            margin-bottom: 12px;
+        }
+
+        .feature-content p {
+            font-size: 1.05rem;
+            line-height: 1.95;
+            color: var(--charcoal);
+            font-weight: 300;
+        }
+
+        /* ===== TESTIMONIAL ===== */
+        .testimonial-section {
+            padding: 140px 40px;
+            background: linear-gradient(135deg, var(--soft-black) 0%, #2a3230 100%);
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            padding: 55px 40px;
+            border: 1px solid rgba(122, 158, 159, 0.2);
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(122, 158, 159, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: var(--soft-teal);
+            opacity: 0.3;
+            line-height: 0.5;
+            margin-bottom: 25px;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(245, 239, 230, 0.85);
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-layout {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .about-intro {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 300;
+            font-style: italic;
+            text-align: center;
+            line-height: 1.8;
+            color: var(--deep-teal);
+            margin-bottom: 60px;
+        }
+
+        /* ===== DETAILS ===== */
+        .details-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3px;
+            margin: 100px 0;
+            background: rgba(122, 158, 159, 0.1);
+        }
+
+        .detail-box {
+            background: var(--pure-white);
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .detail-box:hover {
+            background: var(--cream);
+            transform: scale(1.03);
+            z-index: 2;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-icon-large {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .detail-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--deep-teal);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* ===== PREMIUM NOTE ===== */
+        .premium-note {
+            text-align: center;
+            margin: 80px auto 0;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(122, 158, 159, 0.08), rgba(201, 168, 106, 0.06));
+            max-width: 800px;
+            border: 1px solid rgba(122, 158, 159, 0.2);
+        }
+
+        .premium-note p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--deep-teal);
+            font-weight: 400;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            padding: 200px 40px;
+            background: linear-gradient(135deg,
+                #5B7B7A 0%,
+                #6B8B8A 35%,
+                #7A9E9F 65%,
+                #5B7B7A 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(0, 0, 0, 0.1) 0%, transparent 50%);
+            animation: ctaGlow 10s ease-in-out infinite;
+        }
+
+        @keyframes ctaGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 35px;
+            letter-spacing: -1px;
+        }
+
+        .cta-text {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            color: rgba(250, 247, 242, 0.95);
+            margin-bottom: 60px;
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 28px 70px;
+            background: var(--cream);
+            color: var(--deep-teal);
+            text-decoration: none;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--soft-teal), var(--gold));
+            transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .cta-button:hover::before { left: 0; }
+
+        .cta-button:hover {
+            color: var(--cream);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: var(--soft-teal);
+        }
+
+        .cta-footnote {
+            margin-top: 60px;
+            font-size: 1.05rem;
+            color: rgba(250, 247, 242, 0.8);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--soft-black);
+            padding: 80px 40px;
+            text-align: center;
+            color: rgba(245, 239, 230, 0.5);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--soft-teal);
+            margin: 30px auto;
+            opacity: 0.3;
+        }
+
+        .footer-link {
+            color: var(--soft-teal);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover { color: var(--cream); }
+
+        /* ===== REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .section { padding: 100px 30px; }
+            .luxury-grid { grid-template-columns: 1fr; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .details-showcase { grid-template-columns: 1fr; }
+            .cta-section { padding: 120px 30px; }
+        }
+
+        @media (max-width: 640px) {
+            .section { padding: 80px 20px; }
+            .feature-item { grid-template-columns: 1fr; padding: 30px; }
+            .luxury-card { padding: 50px 35px; }
+            .testimonial-card { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-ornament"></div>
+            <p class="hero-subtitle">שקט · נוכחות · צלילים</p>
+            <h1>יעלי</h1>
+            <p class="hero-tagline">מחזיקת מרחב</p>
+            <p class="hero-description">
+                דרך שקט, דרך נוכחות,<br>
+                ודרך צלילים שפותחים<br>
+                את מה שהמילים אינן משיגות
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span>גלול למטה</span>
+        </div>
+    </section>
+
+    <!-- About Intro -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title reveal">נעים להכיר</h2>
+            <div class="divider reveal">
+                <div class="divider-dot"></div>
+            </div>
+
+            <div class="text-block reveal">
+                <p><strong>כאן יעלי.</strong></p>
+
+                <p>אני מחזיקה מרחב. מרחב שכולו את. מרחב של נוכחות, של נשימה, של הוויה.</p>
+
+                <p><em>שנים של ריצות וריצוי. הפער בין האמת הפנימית לציפייה מעצמי — ציפייה שמושתתת על ציפיית החברה.</em></p>
+
+                <p>ואז הגעתי לפרק זמן שבו אני משתהה. בהוויה. בנוכחות. בנשימה. וכל זה קרה מתוך כניעה למציאות המהירה, מתוך אומץ לב לשהות ולנשום. לפנות מקום לגוף, ללב ולמחשבה. להתחיל עבודת ניקיון פנימי ולחבק את השקט.</p>
+
+                <p>היום אני מלווה נשים בדיוק במסע הזה — <strong>דרך שקט, דרך נוכחות, ודרך צלילים שפותחים את מה שהמילים אינן משיגות.</strong></p>
+            </div>
+
+            <div class="sound-wave-container reveal">
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+                <div class="sound-bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What I Do -->
+    <section class="section section-warm">
+        <div class="container">
+            <h2 class="section-title reveal">המרחב</h2>
+            <p class="section-subtitle reveal">כל מפגש הוא הזמנה — לשהות, להקשיב, ולהיזכר</p>
+
+            <div class="luxury-grid">
+                <div class="luxury-card reveal">
+                    <p class="card-number">01</p>
+                    <h3>סאונד הילינג<br>פרטי</h3>
+                    <p class="card-detail">מפגש אחד-על-אחד</p>
+                    <p class="card-text">מרחב שכולו את. צלילי קערות טיבטיות וגונגים יוצרים תהודה שמאפשרת לגוף, ללב ולנשמה למצוא את השקט שלהם</p>
+                </div>
+
+                <div class="luxury-card reveal">
+                    <p class="card-number">02</p>
+                    <h3>מעגלי<br>סאונד הילינג</h3>
+                    <p class="card-detail">מפגשים קבוצתיים</p>
+                    <p class="card-text">מעגל נשי אינטימי שבו הצלילים עוברים בין הנשמות. כל נשמה מביאה את העולם הצבעוני שלה, והחיבור ביניהן יוצר קסם</p>
+                </div>
+
+                <div class="luxury-card reveal">
+                    <p class="card-number">03</p>
+                    <h3>מדיטציה<br>ונוכחות</h3>
+                    <p class="card-detail">הוויה ונשימה</p>
+                    <p class="card-text">הנחיה רכה ומדויקת שמזמינה אותך להשתהות בנוכחות. נשימה מודעת וצלילים עדינים שפותחים מקום לאור הפנימי</p>
+                </div>
+
+                <div class="luxury-card reveal">
+                    <p class="card-number">04</p>
+                    <h3>סדנאות<br>וריטריטים</h3>
+                    <p class="card-detail">חוויות עומק</p>
+                    <p class="card-text">ימי שקט, ריטריטים וסדנאות שמשלבות תנועה, צלילים, מדיטציה ושיח — מרחב מוגן להשתהות ולצמוח</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Method -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title reveal">על הגישה</h2>
+            <div class="divider reveal">
+                <div class="divider-dot"></div>
+            </div>
+
+            <div class="about-layout">
+                <p class="about-intro reveal">
+                    אני מאמינה בחיבור אמוני.<br>
+                    כל נשמה שבאה מביאה איתה<br>
+                    עולם צבעוני ועשיר משלה.
+                </p>
+
+                <div class="text-block reveal">
+                    <p>אני עובדת מתוך עקרונות פשוטים ועמוקים:</p>
+
+                    <p><strong>רק צריך להיזכר.</strong> כל מה שאת מחפשת כבר נמצא בפנים. המפגש הוא הזמנה לגלות מחדש את מה שתמיד היה שם.</p>
+
+                    <p><strong>רק להקשיב.</strong> לגוף, לנשימה, לצליל שמהדהד בחלל. כשיש הקשבה אמיתית, הכול מתיישב.</p>
+
+                    <p><em>השקט הוא האור הפנימי.</em></p>
+                </div>
+            </div>
+
+            <div class="feature-list">
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>מרחב של נוכחות</h4>
+                        <p>מקום לשהות, לנשום, להיות. מרחב שכולו את — גוף, לב ומחשבה</p>
+                    </div>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>צלילים שפותחים</h4>
+                        <p>קערות טיבטיות, גונגים וצלילים נבחרים שמגיעים למקומות שהמילים אינן משיגות</p>
+                    </div>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>ניקיון פנימי</h4>
+                        <p>עבודה רכה ועמוקה שמפנה מקום — לגוף, ללב ולמחשבה. לחבק את השקט ולצמוח ממנו</p>
+                    </div>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>חיבור אמוני</h4>
+                        <p>כל נשמה מביאה עולם משלה. המפגש הוא הזמנה להיזכר במי שאת באמת</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Happens -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="section-title reveal">החוויה</h2>
+            <div class="divider reveal">
+                <div class="divider-dot"></div>
+            </div>
+
+            <div class="text-block reveal" style="color: rgba(245, 239, 230, 0.85);">
+                <p>את מגיעה. נושמת. נרגעת. ונותנת לצלילים לפתוח מקום.</p>
+
+                <p>הנשימה מתעמקת. הגוף מוצא את השקט שלו. הלב מתרחב. פתאום יש מקום — לכל מה שכבר שם, לכל מה שמבקש לעלות.</p>
+
+                <p style="color: var(--soft-teal); font-style: italic;">וברגע הזה את נזכרת. שהשקט הוא האור הפנימי שלך. שהכול כבר כאן. שהבית הוא את.</p>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonial-grid" style="margin-top: 100px;">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">יצאתי מהמפגש עם יעלי עם תחושת שלמות. כאילו משהו שתמיד היה שם סוף סוף קיבל מקום. חזרתי הביתה רגועה ומלאה.</p>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">הצלילים פתחו משהו עמוק בפנים. הרגשתי נוכחות מלאה, חיבור לגוף ושקט אמיתי. חוויה שכל אישה צריכה לתת לעצמה.</p>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">הנוכחות של יעלי היא מתנה. היא יוצרת מרחב שבו מותר פשוט להיות, ופתאום הכול מתיישב. חמימות, עומק ואור.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Whom -->
+    <section class="section section-mist">
+        <div class="container">
+            <h2 class="section-title reveal">למי המרחב הזה?</h2>
+            <p class="section-subtitle reveal">לנשים שבוחרות —</p>
+
+            <div class="feature-list">
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>לשהות בנוכחות</h4>
+                        <p>נשים שבוחרות לפנות מקום לגוף, ללב ולמחשבה. להשתהות בהוויה ובנשימה</p>
+                    </div>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>לחבק את השקט</h4>
+                        <p>לגלות שהשקט הוא מקום של עוצמה ואור. שמתוך השקט צומחת בהירות</p>
+                    </div>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>להיזכר במי שהן</h4>
+                        <p>להתחבר מחדש לאמת הפנימית, לעולם הצבעוני והעשיר שכל נשמה מביאה איתה</p>
+                    </div>
+                </div>
+
+                <div class="feature-item reveal">
+                    <div class="feature-icon">✦</div>
+                    <div class="feature-content">
+                        <h4>לנשום באומץ</h4>
+                        <p>לבחור בנוכחות מלאה. להקשיב לגוף ולנשימה. ולתת לאור הפנימי להאיר</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-note reveal">
+                <p><em>רק צריך להגיע. להקשיב. להיות.<br>הכול כבר כאן.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title reveal">פרטים</h2>
+            <div class="divider reveal">
+                <div class="divider-dot"></div>
+            </div>
+
+            <div class="details-showcase">
+                <div class="detail-box reveal">
+                    <span class="detail-icon-large">🎵</span>
+                    <p class="detail-label">מפגש פרטי</p>
+                    <p class="detail-value">סאונד הילינג<br>אחד-על-אחד</p>
+                </div>
+
+                <div class="detail-box reveal">
+                    <span class="detail-icon-large">🌙</span>
+                    <p class="detail-label">מעגל קבוצתי</p>
+                    <p class="detail-value">מפגשים<br>בקבוצה קטנה</p>
+                </div>
+
+                <div class="detail-box reveal">
+                    <span class="detail-icon-large">⏱</span>
+                    <p class="detail-label">משך מפגש</p>
+                    <p class="detail-value">60–90 דקות</p>
+                </div>
+
+                <div class="detail-box reveal">
+                    <span class="detail-icon-large">🕊</span>
+                    <p class="detail-label">אווירה</p>
+                    <p class="detail-value">אינטימית,<br>שקטה ומוגנת</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title reveal">המרחב פתוח</h2>
+            <p class="cta-text reveal">לשהות. לנשום. להיזכר.<br>הכול כבר כאן.</p>
+            <a href="#" class="cta-button reveal">אני רוצה להיכנס למרחב</a>
+            <p class="cta-footnote reveal">מחכה לפגוש אותך</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--soft-teal); margin-bottom: 15px;">
+                יעלי
+            </p>
+            <p style="font-size: 0.95rem; margin-bottom: 15px;">
+                מחזיקת מרחב מדיטטיבי וסאונד הילינג
+            </p>
+            <div class="footer-divider"></div>
+            <p style="font-size: 0.8rem; margin-top: 30px; opacity: 0.4;">
+                © 2026 David Halperin Design | All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 120) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        setTimeout(revealOnScroll, 100);
+    </script>
+</body>
+</html>
